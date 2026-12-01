@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Write Your Note</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Write Your Note for the Journey</h1>
+  <p class="note">Login as: <b>{{USERNAME}}</b> &middot; <a href="/logout">logout</a></p>
+  <form method="POST" action="/note">
+    <textarea name="text" rows="3" placeholder="Write any note you want in here"></textarea>
+    <button type="submit">Save</button>
+  </form>
+  <a class="back" href="/book">Open the book &rarr;</a>
+</div>
+</body>
+</html>

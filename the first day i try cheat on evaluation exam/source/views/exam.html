@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Ujian {{SUBJECT_NAME}} - Evaluation Exam Portal</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="navbar">
+  <div class="brand">📝 Evaluation Exam Portal</div>
+  <div>
+    <span>Hai, {{STUDENT_NAME}}</span>
+    <a href="/dashboard">Dashboard</a>
+    <a href="/logout">Keluar</a>
+  </div>
+</div>
+<div class="wrap">
+  <h2>{{SUBJECT_ICON}} Ujian {{SUBJECT_NAME}}</h2>
+
+  <form id="examForm" onsubmit="return false;">
+    {{QUESTIONS}}
+    <button onclick="hitungSkor()">Submit Jawaban</button>
+  </form>
+  <div id="score-result"></div>
+
+  <hr>
+
+  <h2>📂 Materi Pembelajaran</h2>
+  <p class="note">Butuh pencarian spesifik? Tambahkan kriteria lanjutan di URL, contoh:
+  <code>?filter=item.pages>10</code> untuk mencari materi dengan jumlah halaman lebih dari 10.</p>
+  <div id="material-result"></div>
+
+  <hr>
+  <p class="note">Menemukan link ujian yang mencurigakan dari teman? Laporkan ke guru lewat halaman Admin Bot (tanya panitia untuk link-nya).</p>
+</div>
+
+<script>
+  var ANSWER_KEY = {{ANSWER_KEY}};
+  var TOTAL = {{TOTAL_QUESTIONS}};
+
+  function hitungSkor(){
+    var benar = 0;
+    for (var i = 0; i < TOTAL; i++){
+      var selected = document.querySelector('input[name="q' + i + '"]:checked');
+      if (selected && parseInt(selected.value, 10) === ANSWER_KEY[i]){
+        benar++;
+      }
+    }
+    document.getElementById('score-result').innerText = 'Skor kamu: ' + benar + ' / ' + TOTAL;
+  }
+
+  // Pencarian Materi: kriteria lanjutan dari URL dievaluasi per item
+  var MATERIALS = {{MATERIALS}};
+  var materialEl = document.getElementById('material-result');
+
+  function renderMaterials(list){
+    materialEl.innerHTML = list.map(function(item){
+      return '<div class="question">' + item.title + ' <span class="note">(' + item.pages + ' halaman)</span></div>';
+    }).join('') || '<p class="note">Tidak ada materi yang cocok.</p>';
+  }
+
+  var params = new URLSearchParams(window.location.search);
+  var filter = params.get('filter');
+
+  if (filter) {
+    try {
+      var hasil = MATERIALS.filter(function(item){ return eval(filter); });
+      renderMaterials(hasil);
+    } catch (e) {
+      materialEl.innerHTML = '<p class="note">Kriteria pencarian tidak valid.</p>';
+    }
+  } else {
+    renderMaterials(MATERIALS);
+  }
+</script>
+</body>
+</html>

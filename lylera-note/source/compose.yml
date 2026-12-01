@@ -1,0 +1,28 @@
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    networks:
+      - internal
+
+  bot:
+    build: ./Bot/bot
+    environment:
+      APPNAME: Yui
+      APPURL: http://web:8000/confess
+      APPURLREGEX: ^http://web:8000/confess.*$
+      APPFLAG: PAI26{light_extinguish_and_shattered_into_pieces_where_belong_through_faint_of_lies}
+      APPLIMIT: 3
+      APPLIMITTIME: 60
+    ports:
+      - "3001:3000"
+    depends_on:
+      - web
+    restart: unless-stopped
+    networks:
+      - internal
+
+networks:
+  internal:

@@ -1,0 +1,6 @@
+services:
+  story:
+    build: .
+    ports:
+      - "1000:1000"
+    restart: unless-stopped

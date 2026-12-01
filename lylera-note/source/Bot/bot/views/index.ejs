@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a little mailbox</title>
+    <style>
+        *{box-sizing:border-box;}
+        body{
+            font-family:Georgia,'Times New Roman',serif;
+            background:#f6f4f1;
+            margin:0;
+            padding:0;
+            color:#3a362f;
+        }
+        .topbar{
+            background:#fff;
+            border-bottom:1px solid #eae6df;
+            padding:14px 24px;
+            display:flex;
+            align-items:center;
+            gap:10px;
+        }
+        .topbar .logo{font-size:20px;}
+        .topbar .title{font-size:16px;color:#6b655a;}
+        .container{
+            max-width:600px;
+            margin:48px auto;
+            padding:0 16px;
+        }
+        .intro{
+            font-size:14px;
+            color:#8a8372;
+            margin-bottom:20px;
+            line-height:1.6;
+        }
+        .compose-card{
+            background:#fff;
+            border-radius:10px;
+            box-shadow:0 1px 4px rgba(0,0,0,0.06);
+            overflow:hidden;
+        }
+        .compose-header{
+            padding:16px 22px;
+            font-size:15px;
+            color:#5b5244;
+            border-bottom:1px solid #f0ede7;
+        }
+        .field-row{
+            display:flex;
+            align-items:center;
+            border-bottom:1px solid #f3f1ec;
+            padding:10px 22px;
+        }
+        .field-row label{
+            width:65px;
+            color:#aba496;
+            font-size:12px;
+        }
+        .field-row input[readonly]{
+            border:none;
+            background:transparent;
+            font-size:14px;
+            color:#5b5244;
+            width:100%;
+            font-family:inherit;
+        }
+        .body-area{
+            padding:18px 22px;
+        }
+        .body-area .sub-field{
+            margin-bottom:16px;
+        }
+        .body-area .sub-field label{
+            display:block;
+            font-size:12.5px;
+            color:#9a9384;
+            margin-bottom:6px;
+            font-style:italic;
+        }
+        .body-area input[type=text]{
+            border:1px solid #e6e2da;
+            border-radius:6px;
+            padding:9px 11px;
+            width:100%;
+            font-size:14px;
+            font-family:inherit;
+        }
+        .body-area textarea{
+            border:1px solid #e6e2da;
+            border-radius:6px;
+            padding:9px 11px;
+            resize:vertical;
+            width:100%;
+            font-size:14px;
+            font-family:inherit;
+        }
+        .send-row{
+            padding:14px 22px 20px;
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+        button.send-btn{
+            background:#5b5244;
+            color:#fff;
+            border:none;
+            padding:10px 22px;
+            border-radius:20px;
+            font-size:13.5px;
+            cursor:pointer;
+            font-family:inherit;
+        }
+        button.send-btn:hover{background:#443e33;}
+        .loading {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0,0,0,0.08);
+            border-top: 3px solid #5b5244;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .alert{
+            margin:0 22px 16px 22px;
+            padding:10px 14px;
+            border-radius:6px;
+            font-size:13px;
+            display:none;
+        }
+        .alert-success{background:#eef3ea;color:#4c6b3c;}
+        .alert-danger{background:#f6e9e7;color:#9c4a40;}
+        .footer-note{
+            text-align:center;
+            color:#aba496;
+            font-size:12.5px;
+            margin-top:20px;
+            font-style:italic;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar">
+        <span class="logo">🕊️</span>
+        <span class="title">a little mailbox</span>
+    </div>
+
+    <div class="container">
+        <p class="intro">if something in the archive felt wrong, or out of place &mdash; leave it here, gently. yui reads these slowly, one at a time.</p>
+
+        <div class="compose-card">
+            <div class="compose-header">something to pass along</div>
+
+            <div class="field-row">
+                <label>to</label>
+                <input type="text" readonly value="yui@littlearchive.space">
+            </div>
+            <div class="field-row">
+                <label>subject</label>
+                <input type="text" readonly value="a quiet report">
+            </div>
+
+            <form id="visit-form">
+                <div class="body-area">
+                    <div class="sub-field">
+                        <label>the link</label>
+                        <input type="text" name="url" id="url" placeholder="paste what you found" required>
+                    </div>
+                    <div class="sub-field">
+                        <label>what felt off (optional)</label>
+                        <textarea name="description" id="description" rows="3" placeholder="tell her gently, if you'd like"></textarea>
+                    </div>
+                </div>
+
+                <div class="alert alert-danger" id="error-message"></div>
+                <div class="alert alert-success" id="success-message"></div>
+
+                <div class="send-row">
+                    <button type="submit" class="send-btn">send it to yui</button>
+                    <div id="loading-spot"></div>
+                </div>
+            </form>
+        </div>
+        <p class="footer-note">every note here finds its way to someone who reads slowly.</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"
+        integrity="sha512-3gJwYpMe3QewGELv8k/BX9vcqhryRdzRMxVfq6ngyWXwo03GFEzjsUm8Q7RZcHPHksttq7/GFoxjCVUjkjvPdw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+        $(document).ready(function () {
+            const form = $('#visit-form');
+            const successMessage = $('#success-message');
+            const errorMessage = $('#error-message');
+            const loadingAnimation = $('<div class="loading"></div>');
+
+            form.submit(function (event) {
+                event.preventDefault();
+                const url = $('#url').val();
+                const description = $('#description').val();
+                successMessage.slideUp();
+                errorMessage.slideUp();
+                $('#loading-spot').append(loadingAnimation);
+
+                $.ajax({
+                    type: 'POST',
+                    url: '',
+                    data: { url: url, description: description },
+                    success: function (data) {
+                        $('.loading').remove();
+                        if (data.success) {
+                            successMessage.text(data.success).slideDown();
+                        } else {
+                            errorMessage.text(data.error).slideDown();
+                        }
+                    },
+                    error: (jq) => {
+                        $('.loading').remove();
+                        if (response = jq.responseJSON) {
+                            errorMessage.text(response.error).slideDown();
+                        } else {
+                            errorMessage.text('something went wrong while sending this.').slideDown();
+                        }
+                    },
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

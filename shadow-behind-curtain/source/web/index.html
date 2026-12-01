@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171515">
+    <title>Shadow Behind the Curtain</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <a class="wordmark" href="/" aria-label="Shadow Behind Snezhnaya home">
+          <span>AFTER HOURS <span class="wordmark-divider">/</span> THE LANTERN ROOM</span>
+        </a>
+        <span class="chapter-label" id="scene-count">01 / 05</span>
+      </header>
+
+      <section class="novel-stage" aria-label="Interactive story">
+        <div class="scene-art" id="scene-art" data-scene="street" role="img" aria-label="A rain-soaked street lit by a small yellow window">
+          <div class="city-block city-block-left"></div>
+          <div class="city-block city-block-right"></div>
+          <div class="shop-window"><span></span></div>
+          <div class="street-lamp"></div>
+          <div class="rain-layer" aria-hidden="true"></div>
+          <div class="street-reflection" aria-hidden="true"></div>
+          <div class="scene-stamp">THE LANTERN ROOM <span>·</span> EST. 1954</div>
+          <div class="scene-caption" id="scene-caption">A light left on for someone.</div>
+        </div>
+
+        <section class="dialogue-card">
+          <div class="dialogue-heading">
+            <span class="chapter-kicker" id="chapter-kicker">PROLOGUE · AFTER THE LAST TRAIN</span>
+          </div>
+          <h1 id="scene-title">A light across the street</h1>
+          <div class="speaker-line hidden" id="speaker-line">
+            <span id="speaker">THE WAYFARER</span>
+          </div>
+          <p class="story-line" id="story-line"></p>
+          <span class="sr-only" id="story-announcement" aria-live="polite" aria-atomic="true"></span>
+          <div class="advance-row" id="advance-row">
+            <span class="reading-hint">CLICK OR PRESS SPACE TO CONTINUE</span>
+            <button type="button" class="continue-button" id="continue-button"><span id="continue-label">CONTINUE</span><span aria-hidden="true">›</span></button>
+          </div>
+          <div class="choice-list hidden" id="choice-list"></div>
+
+          <form class="terminal hidden" id="terminal-form">
+            <label for="terminal-input">The old catalog terminal flickers awake.</label>
+            <div class="terminal-row">
+              <span aria-hidden="true">&gt;</span>
+              <input id="terminal-input" name="input" autocomplete="off" spellcheck="false" placeholder="enter a command">
+              <button type="submit">SEND <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="terminal-hint">A one-line signal is all the machine can remember.</p>
+            <p class="terminal-result" id="terminal-result" role="status"></p>
+          </form>
+
+          <div class="ending hidden" id="ending" aria-live="polite">
+            <div>
+              <span class="ending-label">A MESSAGE LEFT IN THE LIGHT</span>
+              <p id="ending-message"></p>
+              <pre class="flag-output hidden" id="flag-output"></pre>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="story-footer">
+        <span id="scene-location">THE CROSSING</span>
+        <button type="button" class="restart-button" id="restart-button">RESTART STORY</button>
+      </footer>
+    </main>
+  </body>
+</html>

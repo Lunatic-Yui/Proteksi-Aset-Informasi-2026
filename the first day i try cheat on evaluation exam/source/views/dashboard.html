@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - Evaluation Exam Portal</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="navbar">
+  <div class="brand">📝 Evaluation Exam Portal</div>
+  <div>
+    <span>Hai, {{STUDENT_NAME}}</span>
+    <a href="/logout">Keluar</a>
+  </div>
+</div>
+<div class="wrap">
+  <h2>Pilih Mata Pelajaran</h2>
+  <p class="note">Kerjakan ujian di bawah ini untuk melihat skor dan klaim bonus poin.</p>
+  {{SUBJECT_CARDS}}
+</div>
+
+<a class="help-float" href="http://localhost:3000" target="_blank">💬 Need Help? Click Me</a>
+</body>
+</html>

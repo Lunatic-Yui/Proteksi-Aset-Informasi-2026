@@ -1,0 +1,12 @@
+{
+  "name": "when-the-journey-come-from-my-book",
+  "version": "1.0.0",
+  "description": "journal/social feed",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

@@ -12,7 +12,11 @@ Hard
 
 I make my own note and you can write everything inside of it. but the thing is not everything allow you to write it. Lets chill:
 
-<video tabindex="-1" class="video-stream html5-main-video" controlslist="nodownload" style="width: 985px; height: 554px; left: 0px; top: 3px;" src="blob:https://www.youtube.com/43f677bf-c5be-4a87-9ba5-62cde824bab4" loop=""></video>
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=k9-OQj5O6yc&list=PLtW3wc4zBtph8YoG3TE3Mp6OMFc8-R_9O&index=50">
+    <img src="https://i.ytimg.com/vi/k9-OQj5O6yc/hqdefault.jpg?sqp=-oaymwEmCKgBEF5IWvKriqkDGQgBFQAAiEIYAdgBAeIBCggYEAIYBjgBQAGi85f_Aw4Iw-r9tQYY4OoEIOCoAQ==&amp;rs=AOn4CLAV0jB1BOPRu_ShESaY-b0KfW4kQA&amp;usqp=CBU" alt="Watch the demo" width="500">
+  </a>
+</div>
 
 http://web:8000, http://report:3001. Goodluckk!!!
 

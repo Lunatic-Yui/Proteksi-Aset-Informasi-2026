@@ -11,7 +11,7 @@ COPY --from=build /app/dist ./dist
 COPY --from=build /app/server.js ./server.js
 COPY --from=build /app/data ./data
 
-EXPOSE 8000
-ENV PORT=8000
+EXPOSE 9000
+ENV PORT=9000
 
 CMD ["node", "server.js"]

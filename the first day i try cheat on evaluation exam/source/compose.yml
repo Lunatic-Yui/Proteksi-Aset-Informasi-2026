@@ -15,7 +15,7 @@ services:
       APPNAME: Admin
       APPURL: http://web:5000/
       APPURLREGEX: ^http://web:5000/exam/.*$
-      APPFLAG: PAI26{4nd_th4t_d4y_i_got_c00k1e}
+      APPFLAG: PAI26{4nd_th4t_d4y_i_l0g0ut_from_school}
       APPLIMIT: 3
       APPLIMITTIME: 60
     ports:

@@ -1,3 +1,5 @@
+name: lylera-note
+
 services:
   web:
     build: .

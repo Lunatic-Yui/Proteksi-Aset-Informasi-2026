@@ -1,3 +1,5 @@
+name: journey-book
+
 services:
   journey-book:
     build: .

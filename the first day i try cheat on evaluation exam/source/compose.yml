@@ -1,3 +1,5 @@
+name: evaluation-exam
+
 services:
   web:
     build: .
